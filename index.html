@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abaya Order & Tailor Tracker</title>
+  <title>Four Star Trading Abaya</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -19,26 +19,28 @@
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 48px; }
     header {
       background: var(--primary); color: #fff; padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
     }
-    header h1 { font-size: 17px; font-weight: 700; }
-    .badge-role { background: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .btn-logout { background: rgba(255,255,255,0.15); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-left: 8px; }
-    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
+    header h1 { font-size: 16px; font-weight: 700; }
+    .badge-role { background: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .btn-logout { background: rgba(255,255,255,0.15); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-left: 6px; }
+    .container { max-width: 760px; margin: 14px auto; padding: 0 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h2 { font-size: 16px; margin-bottom: 12px; color: var(--primary); }
+    .card h2 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+    .card h3 { font-size: 14px; margin-bottom: 8px; color: var(--primary); }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 12px;
+      padding: 10px 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -46,17 +48,26 @@
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; margin-top: 0; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
     .tab {
-      flex: 1; padding: 10px; text-align: center; background: #e2e8f0; border-radius: 8px;
-      font-size: 13px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap;
+      padding: 9px 12px; text-align: center; background: #e2e8f0; border-radius: 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer; border: none; white-space: nowrap;
     }
     .tab.active { background: var(--primary); color: #fff; }
+    .summary-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .summary-chip {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
     .alert-box {
       background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger);
-      padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; color: #991b1b;
+      padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; color: #991b1b;
     }
-    .alert-item { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fca5a5; }
+    .comment-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+      background: #f8fafc; cursor: pointer;
+    }
+    .comment-item:hover { background: #f1f5f9; }
     .suggestions {
       border: 1px solid var(--border); border-radius: 8px; background: #fff; max-height: 200px; overflow-y: auto; margin-top: 4px;
     }
@@ -65,35 +76,39 @@
     .piece-card {
       border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; background: #f8fafc;
     }
-    .piece-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .piece-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .piece-code { font-weight: 700; font-size: 15px; color: var(--primary); }
     .code-tag {
       display: inline-block; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
-      padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-top: 8px;
+      padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-top: 6px;
     }
     .status-pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .st-Pending { background: #fef3c7; color: #92400e; }
     .st-Stitching { background: #dbeafe; color: #1e40af; }
     .st-Ready { background: #dcfce7; color: #166534; }
-    .photo-preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); background: #000; }
+    .photo-preview { width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); background: #000; }
     .photo-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .note-box { background: #fffbeb; border: 1px solid #fde68a; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 8px; }
     .customer-note-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 8px; }
     .hidden { display: none !important; }
     .staff-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 12px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 12px; overflow-y: auto;
     }
-    .modal-content { background: #fff; border-radius: 12px; padding: 14px; max-width: 500px; width: 100%; }
+    .modal-content { background: #fff; border-radius: 12px; padding: 14px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; }
     canvas { width: 100%; border: 1px solid var(--border); border-radius: 8px; touch-action: none; background: #111; }
+    .stats-bar { display: flex; gap: 12px; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+    .trend-badge { background: #fce7f3; color: #9d174d; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-tag { display: inline-block; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-right: 6px; }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Abaya Tracker</h1>
+  <h1>Four Star Trading Abaya</h1>
   <div id="headerRight" class="hidden">
     <span id="roleBadge" class="badge-role"></span>
+    <button class="btn-logout" onclick="openPublicCatalog()">Shop Feed</button>
     <button class="btn-logout" onclick="logout()">Exit</button>
   </div>
 </header>
@@ -102,60 +117,66 @@
 
   <!-- LOGIN / ROLE SELECT SCREEN -->
   <div id="loginScreen" class="card">
-    <h2>Select Access Mode</h2>
-    <label>Login Role</label>
+    <h2>Four Star Trading Abaya — Login</h2>
+    <label>Access Role</label>
     <select id="loginRole" onchange="toggleManagerLoginFields()">
       <option value="admin">Shop Admin (Full Control)</option>
-      <option value="manager">Manager Account Login</option>
+      <option value="manager">Manager Account (Majid)</option>
     </select>
 
     <div id="managerLoginFields" class="hidden">
-      <label>Manager Username / ID</label>
-      <input type="text" id="managerUsername" placeholder="Enter manager username" />
+      <label>Manager Username</label>
+      <input type="text" id="managerUsername" placeholder="Enter manager username (e.g. majid)" />
     </div>
 
     <label id="pinLabel">Enter Admin PIN</label>
     <input type="password" id="loginPin" placeholder="Enter PIN or Password" />
-    <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+    <button class="btn btn-primary" onclick="handleLogin()">Login to Dashboard</button>
+    <button class="btn btn-outline" onclick="openPublicCatalog()">Browse Abaya Collection, Fabrics & Trending</button>
   </div>
 
-  <!-- MAIN APP (ADMIN & MANAGER) -->
+  <!-- MAIN STAFF DASHBOARD (ADMIN & MANAGER) -->
   <div id="mainApp" class="hidden">
 
-    <!-- URGENT ALERTS -->
-    <div id="alertContainer" class="alert-box hidden"></div>
+    <!-- CLEAN SUMMARY BAR -->
+    <div id="summaryStrip" class="summary-strip"></div>
 
     <!-- NAVIGATION TABS -->
     <div class="tabs">
-      <button class="tab active" id="tabOrders" onclick="switchTab('orders')">Orders & Search</button>
+      <button class="tab active" id="tabOrders" onclick="switchTab('orders')">Search Orders</button>
       <button class="tab" id="tabNew" onclick="switchTab('new')">+ New Order</button>
+      <button class="tab" id="tabAlerts" onclick="switchTab('alerts')">Alerts & Comments</button>
+      <button class="tab" id="tabCatalogMgmt" onclick="switchTab('catalogMgmt')">Collection & Fabrics</button>
       <button class="tab" id="tabStaff" onclick="switchTab('staff')">Tailors & Team</button>
-      <button class="tab" id="tabManagers" onclick="switchTab('managers')">Manager Accounts</button>
+      <button class="tab" id="tabManagers" onclick="switchTab('managers')">Managers</button>
     </div>
 
-    <!-- TAB 1: ORDERS & AUTO-SUGGESTION SEARCH -->
+    <!-- TAB 1: CLEAN SEARCH-FIRST ORDERS -->
     <div id="viewOrders">
       <div class="card">
-        <h2>Quick Search (Auto-Suggest)</h2>
-        <input type="text" id="searchInput" placeholder="Type Bill #, Customer Name, Mobile, or Code..." oninput="handleSearchSuggest()" />
+        <h2>Search Orders (Type to View)</h2>
+        <input type="text" id="searchInput" placeholder="Search Bill #, Customer Name, Mobile, or Code..." oninput="handleSearchSuggest()" />
         <div id="searchSuggestions" class="suggestions hidden"></div>
 
         <div class="grid-2" style="margin-top:10px;">
           <div>
             <label>Filter by Tailor</label>
-            <select id="filterTailor" onchange="renderOrdersList()">
+            <select id="filterTailor" onchange="renderSearchedOrders()">
               <option value="">All Tailors</option>
             </select>
           </div>
           <div>
-            <label>Filter by Status</label>
-            <select id="filterStatus" onchange="renderOrdersList()">
+            <label>Order Status</label>
+            <select id="filterStatus" onchange="renderSearchedOrders()">
               <option value="active">Active Orders</option>
               <option value="delivered">Delivered History</option>
               <option value="all">All Orders</option>
             </select>
           </div>
         </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+          Dashboard stays clean by default. Type a Bill #, Name, Mobile, or Code above to view matching orders.
+        </p>
       </div>
 
       <div id="ordersList"></div>
@@ -168,32 +189,98 @@
         <div class="grid-2">
           <div>
             <label>Bill Number *</label>
-            <input type="text" id="newBillNo" placeholder="e.g. 189" />
+            <input type="text" id="newBillNo" placeholder="e.g. 189" oninput="renderQtyTailorInputs()" />
           </div>
           <div>
             <label>Total Abaya Qty *</label>
-            <input type="number" id="newQty" min="1" max="50" value="1" />
+            <input type="number" id="newQty" min="1" max="30" value="1" oninput="renderQtyTailorInputs()" />
           </div>
         </div>
+
         <label>Customer Name *</label>
         <input type="text" id="newCustName" placeholder="Customer full name" />
+
         <label>Customer Mobile (with country code, e.g. 974...) *</label>
         <input type="tel" id="newCustMobile" placeholder="e.g. 97455123456" />
+
         <div class="grid-2">
           <div>
-            <label>Order Date</label>
-            <input type="date" id="newOrderDate" />
+            <label>Order Date (Today or Earlier Only)</label>
+            <input type="date" id="newOrderDate" onchange="validateOrderDate()" />
           </div>
           <div>
-            <label>Delivery Date *</label>
-            <input type="date" id="newDeliveryDate" />
+            <label>Delivery Date (Auto +7 Days / Editable)</label>
+            <input type="date" id="newDeliveryDate" onchange="validateDeliveryDate()" />
           </div>
         </div>
+
+        <label>Quick Delivery Duration (From Order Date)</label>
+        <div class="grid-3">
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;" onclick="setDeliveryDays(7)">+7 Days (1 Wk)</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;" onclick="setDeliveryDays(10)">+10 Days</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;" onclick="setDeliveryDays(14)">+14 Days (2 Wks)</button>
+        </div>
+
+        <div id="qtyTailorsContainer" style="margin-top:12px;"></div>
+
         <button class="btn btn-primary" onclick="createOrder()">Save Order & Generate Codes</button>
       </div>
     </div>
 
-    <!-- TAB 3: TAILORS, SALESMAN & TEAM MESSAGE -->
+    <!-- TAB 3: ALERTS & COMMENTS INBOX -->
+    <div id="viewAlerts" class="hidden">
+      <div class="card">
+        <h2>Urgent Delivery Alerts</h2>
+        <div id="alertsInboxList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Customer & Manager Comments / Notes</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+          Tap any item below to view full comment, note, and bill details.
+        </p>
+        <div id="commentsInboxList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: COLLECTION, CATEGORIES & FABRICS MANAGEMENT (ADMIN ONLY) -->
+    <div id="viewCatalogMgmt" class="hidden">
+      <div class="card">
+        <h2>Add Category</h2>
+        <div class="grid-2">
+          <input type="text" id="newCategoryName" placeholder="e.g. Daily Wear, Luxury, Bridal" />
+          <button class="btn btn-primary" style="margin-top:0;" onclick="addCategory()">Add Category</button>
+        </div>
+        <div id="categoryListChips" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Add New Abaya Design to Collection</h2>
+        <label>Category *</label>
+        <select id="colCategory"></select>
+        <label>Design Title *</label>
+        <input type="text" id="colTitle" placeholder="e.g. Royal Butterfly Abaya" />
+        <label>Description / Details</label>
+        <textarea id="colDesc" rows="2" placeholder="Embroidery, cut, or styling details..."></textarea>
+        <label>Abaya Photo</label>
+        <input type="file" accept="image/*" id="colPhotoInput" />
+        <button class="btn btn-primary" onclick="addCollectionPost()">Publish Collection Item</button>
+      </div>
+
+      <div class="card">
+        <h2>Add Fabric Option</h2>
+        <label>Fabric Name *</label>
+        <input type="text" id="fabName" placeholder="e.g. Korean Nida, Zoom Crepe, Linen" />
+        <label>Fabric Note / Texture</label>
+        <input type="text" id="fabNote" placeholder="e.g. Lightweight, breathable, matte finish" />
+        <label>Fabric Photo</label>
+        <input type="file" accept="image/*" id="fabPhotoInput" />
+        <button class="btn btn-primary" onclick="addFabric()">Save Fabric</button>
+        <div id="adminFabricsList" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TAILORS, SALESMAN & TEAM MESSAGE -->
     <div id="viewStaff" class="hidden">
       <div class="card" id="addStaffCard">
         <h2>Add Tailor / Salesman</h2>
@@ -218,7 +305,7 @@
       <div class="card">
         <h2>Send 1-Click Message to Team</h2>
         <label>Message Text</label>
-        <textarea id="teamMessage" rows="2" placeholder="Write message for selected tailors/salesman...">Salam, please check today's urgent Abaya delivery orders and update status.</textarea>
+        <textarea id="teamMessage" rows="2">Salam, please check today's urgent Abaya delivery orders and update status.</textarea>
         <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13px;">Select Recipients:</strong>
           <button class="btn btn-outline btn-sm" onclick="toggleSelectAllStaff()">Select / Unselect All</button>
@@ -228,27 +315,27 @@
       </div>
     </div>
 
-    <!-- TAB 4: MANAGER ACCOUNTS (ADMIN ONLY) -->
+    <!-- TAB 6: MANAGER ACCOUNTS (ADMIN ONLY) -->
     <div id="viewManagers" class="hidden">
       <div class="card">
-        <h2>Create Manager Account</h2>
+        <h2>Create / Add Manager Account</h2>
         <label>Manager Full Name *</label>
-        <input type="text" id="mgrFullName" placeholder="e.g. Tariq" />
+        <input type="text" id="mgrFullName" placeholder="e.g. Majid" />
         <div class="grid-2">
           <div>
             <label>Username / Login ID *</label>
-            <input type="text" id="mgrUsername" placeholder="e.g. tariq_mgr" />
+            <input type="text" id="mgrUsername" placeholder="e.g. majid" />
           </div>
           <div>
             <label>Password / PIN *</label>
             <input type="text" id="mgrPassword" placeholder="Set password" />
           </div>
         </div>
-        <button class="btn btn-primary" onclick="createManagerAccount()">Create Manager Account</button>
+        <button class="btn btn-primary" onclick="createManagerAccount()">Save Manager Account</button>
       </div>
 
       <div class="card">
-        <h2>Active Manager Accounts</h2>
+        <h2>Manager Accounts</h2>
         <div id="managerAccountsList"></div>
       </div>
     </div>
@@ -260,12 +347,61 @@
     <div class="card" id="customerOrderCard"></div>
   </div>
 
+  <!-- PUBLIC SHOP FEED: COLLECTION, FABRICS, CUSTOMER POSTS & TRENDING -->
+  <div id="publicCatalogView" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <h2>Four Star Trading Abaya — Collection</h2>
+        <button class="btn btn-outline btn-sm" onclick="backFromPublicCatalog()">Staff Login</button>
+      </div>
+
+      <div class="tabs" style="margin-top:10px; margin-bottom:8px;">
+        <button class="tab active" id="pubTabCollection" onclick="switchPublicTab('collection')">Collection</button>
+        <button class="tab" id="pubTabTrending" onclick="switchPublicTab('trending')">Trending</button>
+        <button class="tab" id="pubTabFabrics" onclick="switchPublicTab('fabrics')">Fabrics & Order</button>
+        <button class="tab" id="pubTabPost" onclick="switchPublicTab('post')">Share Your Abaya / Feel</button>
+      </div>
+
+      <div id="categoryFilterBar"></div>
+    </div>
+
+    <div id="pubSectionCollection"></div>
+    <div id="pubSectionTrending" class="hidden"></div>
+    <div id="pubSectionFabrics" class="hidden"></div>
+    <div id="pubSectionPost" class="hidden">
+      <div class="card">
+        <h2>Post Your Abaya or Feeling</h2>
+        <label>Your Name *</label>
+        <input type="text" id="custPostAuthor" placeholder="Enter your name" />
+        <label>Your Feeling / Note *</label>
+        <textarea id="custPostText" rows="2" placeholder="How do you feel about this Abaya or style?"></textarea>
+        <label>Privacy Setting</label>
+        <select id="custPostPrivacy">
+          <option value="public">Public (Visible to everyone, can be liked, commented & shared)</option>
+          <option value="private">Private (Visible only to you & Four Star Trading Abaya)</option>
+        </select>
+        <label>Photo (Optional)</label>
+        <input type="file" accept="image/*" id="custPostPhoto" />
+        <button class="btn btn-primary" onclick="submitCustomerPost()">Publish Post</button>
+      </div>
+      <div id="customerPostsFeed"></div>
+    </div>
+  </div>
+
 </div>
 
-<!-- PHOTO TEXT / DRAW EDITOR MODAL -->
+<!-- DETAIL MODAL FOR COMMENTS / ORDERS / DIRECT ORDER -->
+<div id="detailModal" class="modal-backdrop hidden">
+  <div class="modal-content">
+    <div id="detailModalBody"></div>
+    <button class="btn btn-outline" onclick="closeDetailModal()">Close</button>
+  </div>
+</div>
+
+<!-- PHOTO TEXT EDITOR MODAL -->
 <div id="photoEditorModal" class="modal-backdrop hidden">
   <div class="modal-content">
-    <h2 style="font-size:15px; margin-bottom:8px;">Edit Photo (Add Text / Mark)</h2>
+    <h2 style="font-size:15px; margin-bottom:8px;">Edit Photo (Add Text)</h2>
     <canvas id="editorCanvas"></canvas>
     <div class="grid-2" style="margin-top:8px;">
       <input type="text" id="photoTextInput" placeholder="Write note on photo..." />
@@ -278,26 +414,92 @@
   </div>
 </div>
 
-<!-- DATALIST FOR TAILOR AUTO-SUGGEST -->
 <datalist id="tailorDatalist"></datalist>
 
 <script>
   const ADMIN_PIN = '1234';
   let currentRole = null;
   let currentUserLabel = '';
-  let orders = JSON.parse(localStorage.getItem('abaya_orders') || '[]');
-  let staff = JSON.parse(localStorage.getItem('abaya_staff') || '[]');
-  let managers = JSON.parse(localStorage.getItem('abaya_managers') || '[]');
+  let activeCategoryFilter = 'All';
+
+  let orders = JSON.parse(localStorage.getItem('fsta_orders') || '[]');
+  let staff = JSON.parse(localStorage.getItem('fsta_staff') || '[]');
+  let managers = JSON.parse(localStorage.getItem('fsta_managers') || 'null');
+  if (!managers || managers.length === 0) {
+    managers = [{ id: 'mgr_majid', name: 'Majid', username: 'majid', password: '5678' }];
+  }
+
+  let categories = JSON.parse(localStorage.getItem('fsta_categories') || 'null') || ['Daily Wear', 'Party Wear', 'Luxury'];
+  let collectionPosts = JSON.parse(localStorage.getItem('fsta_collection') || '[]');
+  let fabrics = JSON.parse(localStorage.getItem('fsta_fabrics') || '[]');
+  let customerPosts = JSON.parse(localStorage.getItem('fsta_cust_posts') || '[]');
+
   let editingTarget = null;
   let canvasImg = new Image();
 
-  function saveData() {
-    localStorage.setItem('abaya_orders', JSON.stringify(orders));
-    localStorage.setItem('abaya_staff', JSON.stringify(staff));
-    localStorage.setItem('abaya_managers', JSON.stringify(managers));
+  function saveAll() {
+    localStorage.setItem('fsta_orders', JSON.stringify(orders));
+    localStorage.setItem('fsta_staff', JSON.stringify(staff));
+    localStorage.setItem('fsta_managers', JSON.stringify(managers));
+    localStorage.setItem('fsta_categories', JSON.stringify(categories));
+    localStorage.setItem('fsta_collection', JSON.stringify(collectionPosts));
+    localStorage.setItem('fsta_fabrics', JSON.stringify(fabrics));
+    localStorage.setItem('fsta_cust_posts', JSON.stringify(customerPosts));
   }
 
-  function generateTrackingCode(prefix = 'AB') {
+  // --- DATE HELPERS ---
+  function toISO(d) {
+    const off = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - off).toISOString().split('T')[0];
+  }
+
+  function addDaysISO(isoDate, days) {
+    const d = new Date(isoDate + 'T00:00:00');
+    d.setDate(d.getDate() + days);
+    return toISO(d);
+  }
+
+  function initDates() {
+    const todayISO = toISO(new Date());
+    const orderDateEl = document.getElementById('newOrderDate');
+    orderDateEl.value = todayISO;
+    orderDateEl.max = todayISO;
+    setDeliveryDays(7);
+  }
+
+  function validateOrderDate() {
+    const todayISO = toISO(new Date());
+    const el = document.getElementById('newOrderDate');
+    if (!el.value) return;
+    if (el.value > todayISO) {
+      alert('Order Date aaj (' + todayISO + ') ya usse pehle ki honi chahiye. Future date allowed nahi hai.');
+      el.value = todayISO;
+    }
+    const delEl = document.getElementById('newDeliveryDate');
+    delEl.min = addDaysISO(el.value, 1);
+    if (delEl.value && delEl.value <= el.value) {
+      delEl.value = addDaysISO(el.value, 7);
+    }
+  }
+
+  function setDeliveryDays(days) {
+    const orderISO = document.getElementById('newOrderDate').value || toISO(new Date());
+    const delEl = document.getElementById('newDeliveryDate');
+    delEl.min = addDaysISO(orderISO, 1);
+    delEl.value = addDaysISO(orderISO, days);
+  }
+
+  function validateDeliveryDate() {
+    const orderISO = document.getElementById('newOrderDate').value || toISO(new Date());
+    const delEl = document.getElementById('newDeliveryDate');
+    if (!delEl.value) return;
+    if (delEl.value <= orderISO) {
+      alert('Delivery Date hamesha Order Date (' + orderISO + ') ke baad ki honi chahiye.');
+      delEl.value = addDaysISO(orderISO, 7);
+    }
+  }
+
+  function generateTrackingCode(prefix = 'FS') {
     const rand = Math.floor(1000 + Math.random() * 9000);
     const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
     const c1 = alpha[Math.floor(Math.random() * alpha.length)];
@@ -306,25 +508,24 @@
   }
 
   window.onload = () => {
-    document.getElementById('newOrderDate').valueAsDate = new Date();
+    initDates();
+    renderQtyTailorInputs();
+    saveAll();
     const params = new URLSearchParams(window.location.search);
     const orderToken = params.get('order');
+    const feedParam = params.get('feed');
     if (orderToken) {
       openCustomerView(orderToken);
+    } else if (feedParam) {
+      openPublicCatalog();
     }
   };
 
+  // --- AUTH ---
   function toggleManagerLoginFields() {
     const role = document.getElementById('loginRole').value;
-    const mgrBox = document.getElementById('managerLoginFields');
-    const pinLabel = document.getElementById('pinLabel');
-    if (role === 'manager') {
-      mgrBox.classList.remove('hidden');
-      pinLabel.textContent = 'Manager Password';
-    } else {
-      mgrBox.classList.add('hidden');
-      pinLabel.textContent = 'Enter Admin PIN';
-    }
+    document.getElementById('managerLoginFields').classList.toggle('hidden', role !== 'manager');
+    document.getElementById('pinLabel').textContent = role === 'manager' ? 'Manager Password' : 'Enter Admin PIN';
   }
 
   function handleLogin() {
@@ -340,32 +541,30 @@
       currentUserLabel = 'Shop Admin';
     } else {
       const uname = document.getElementById('managerUsername').value.trim().toLowerCase();
-      const foundMgr = managers.find(m => m.username.toLowerCase() === uname && m.password === pin);
-      if (!foundMgr) {
-        alert('Invalid Manager Username or Password. Please ask Admin to create your manager account.');
+      const found = managers.find(m => m.username.toLowerCase() === uname && m.password === pin);
+      if (!found) {
+        alert('Invalid Manager Username or Password.');
         return;
       }
       currentRole = 'manager';
-      currentUserLabel = `Manager: ${foundMgr.name}`;
+      currentUserLabel = `Manager: ${found.name}`;
     }
 
     document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('publicCatalogView').classList.add('hidden');
+    document.getElementById('customerView').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
     document.getElementById('headerRight').classList.remove('hidden');
     document.getElementById('roleBadge').textContent = currentUserLabel;
 
-    if (currentRole === 'manager') {
-      document.getElementById('tabNew').classList.add('hidden');
-      document.getElementById('addStaffCard').classList.add('hidden');
-      document.getElementById('tabManagers').classList.add('hidden');
-    } else {
-      document.getElementById('tabNew').classList.remove('hidden');
-      document.getElementById('addStaffCard').classList.remove('hidden');
-      document.getElementById('tabManagers').classList.remove('hidden');
-    }
+    const isAdmin = currentRole === 'admin';
+    document.getElementById('tabNew').classList.toggle('hidden', !isAdmin);
+    document.getElementById('tabCatalogMgmt').classList.toggle('hidden', !isAdmin);
+    document.getElementById('tabManagers').classList.toggle('hidden', !isAdmin);
+    document.getElementById('addStaffCard').classList.toggle('hidden', !isAdmin);
 
     switchTab('orders');
-    refreshAll();
+    refreshStaffAndSummary();
   }
 
   function logout() {
@@ -379,72 +578,96 @@
   }
 
   function switchTab(tab) {
-    const map = { orders: 'viewOrders', new: 'viewNew', staff: 'viewStaff', managers: 'viewManagers' };
-    const tabMap = { orders: 'tabOrders', new: 'tabNew', staff: 'tabStaff', managers: 'tabManagers' };
-    Object.keys(map).forEach(k => {
-      document.getElementById(map[k]).classList.add('hidden');
-      document.getElementById(tabMap[k]).classList.remove('active');
+    const viewMap = {
+      orders: 'viewOrders',
+      new: 'viewNew',
+      alerts: 'viewAlerts',
+      catalogMgmt: 'viewCatalogMgmt',
+      staff: 'viewStaff',
+      managers: 'viewManagers'
+    };
+    const btnMap = {
+      orders: 'tabOrders',
+      new: 'tabNew',
+      alerts: 'tabAlerts',
+      catalogMgmt: 'tabCatalogMgmt',
+      staff: 'tabStaff',
+      managers: 'tabManagers'
+    };
+    Object.keys(viewMap).forEach(k => {
+      document.getElementById(viewMap[k]).classList.add('hidden');
+      document.getElementById(btnMap[k]).classList.remove('active');
     });
-    document.getElementById(map[tab]).classList.remove('hidden');
-    document.getElementById(tabMap[tab]).classList.add('active');
-    if (tab === 'managers') renderManagerAccounts();
+    document.getElementById(viewMap[tab]).classList.remove('hidden');
+    document.getElementById(btnMap[tab]).classList.add('active');
+
+    if (tab === 'new') {
+      initDates();
+      renderQtyTailorInputs();
+    } else if (tab === 'alerts') {
+      renderAlertsAndCommentsInbox();
+    } else if (tab === 'catalogMgmt') {
+      renderCatalogMgmt();
+    } else if (tab === 'managers') {
+      renderManagerAccounts();
+    }
   }
 
-  // --- MANAGER ACCOUNT CREATION ---
-  function createManagerAccount() {
-    const name = document.getElementById('mgrFullName').value.trim();
-    const username = document.getElementById('mgrUsername').value.trim();
-    const password = document.getElementById('mgrPassword').value.trim();
-
-    if (!name || !username || !password) {
-      alert('Please fill Manager Name, Username, and Password.');
-      return;
-    }
-    if (managers.some(m => m.username.toLowerCase() === username.toLowerCase())) {
-      alert('This username already exists. Choose another.');
-      return;
-    }
-
-    managers.push({
-      id: Date.now().toString(),
-      name,
-      username,
-      password
-    });
-    saveData();
-    document.getElementById('mgrFullName').value = '';
-    document.getElementById('mgrUsername').value = '';
-    document.getElementById('mgrPassword').value = '';
-    renderManagerAccounts();
-    alert(`Manager account created for ${name} (Username: ${username}).`);
+  // --- QUANTITY-BASED TAILOR SELECTION IN NEW ORDER ---
+  function getPieceSuffix(idx) {
+    const letters = 'abcdefghijklmnopqrstuvwxyz';
+    return idx < 26 ? letters[idx] : `${letters[Math.floor(idx / 26) - 1]}${letters[idx % 26]}`;
   }
 
-  function deleteManagerAccount(id) {
-    if (!confirm('Remove this manager account?')) return;
-    managers = managers.filter(m => m.id !== id);
-    saveData();
-    renderManagerAccounts();
-  }
+  function renderQtyTailorInputs() {
+    const billNo = document.getElementById('newBillNo').value.trim() || 'Bill';
+    const qty = Math.max(1, Math.min(30, parseInt(document.getElementById('newQty').value, 10) || 1));
+    const container = document.getElementById('qtyTailorsContainer');
+    const tailors = staff.filter(s => s.role === 'Tailor');
 
-  function renderManagerAccounts() {
-    const el = document.getElementById('managerAccountsList');
-    if (managers.length === 0) {
-      el.innerHTML = '<p style="font-size:13px; color:var(--muted);">No manager accounts created yet.</p>';
-      return;
-    }
-    el.innerHTML = managers.map(m => `
-      <div class="staff-row">
-        <div>
-          <b>${m.name}</b> — ID: <code>${m.username}</code> <br/>
-          <span style="font-size:12px; color:var(--muted);">Password: ${m.password}</span>
+    let html = `<h3>Assign Tailor for Each Abaya (${qty} Piece${qty > 1 ? 's' : ''})</h3>`;
+    for (let i = 0; i < qty; i++) {
+      const code = `${billNo}${getPieceSuffix(i)}`;
+      html += `
+        <div class="piece-card">
+          <div class="piece-header">
+            <span class="piece-code">Abaya ${i + 1} — Code: ${code}</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Type / Auto-Suggest Tailor</label>
+              <input list="tailorDatalist" class="qty-tailor-input" data-idx="${i}" placeholder="Type tailor name..."
+                onchange="syncTailorSelect(${i}, this.value)" />
+            </div>
+            <div>
+              <label>Or Select from List</label>
+              <select class="qty-tailor-select" data-idx="${i}" onchange="syncTailorInput(${i}, this.value)">
+                <option value="">-- Select Tailor --</option>
+                ${tailors.map(t => `<option value="${t.name}">${t.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
         </div>
-        <button class="btn btn-danger btn-sm" onclick="deleteManagerAccount('${m.id}')">Remove</button>
-      </div>
-    `).join('');
+      `;
+    }
+    container.innerHTML = html;
   }
 
-  // --- CREATE ORDER WITH AUTO CODES (189a, 189b...) & TRACKING CODE ---
+  function syncTailorSelect(idx, val) {
+    const sel = document.querySelector(`.qty-tailor-select[data-idx="${idx}"]`);
+    if (sel) sel.value = val;
+  }
+
+  function syncTailorInput(idx, val) {
+    const inp = document.querySelector(`.qty-tailor-input[data-idx="${idx}"]`);
+    if (inp) inp.value = val;
+  }
+
+  // --- CREATE ORDER ---
   function createOrder() {
+    validateOrderDate();
+    validateDeliveryDate();
+
     const billNo = document.getElementById('newBillNo').value.trim();
     const qty = parseInt(document.getElementById('newQty').value, 10);
     const custName = document.getElementById('newCustName').value.trim();
@@ -452,29 +675,29 @@
     const orderDate = document.getElementById('newOrderDate').value;
     const deliveryDate = document.getElementById('newDeliveryDate').value;
 
-    if (!billNo || !qty || !custName || !custMobile || !deliveryDate) {
+    if (!billNo || !qty || !custName || !custMobile || !orderDate || !deliveryDate) {
       alert('Please fill all required (*) fields.');
       return;
     }
 
-    const letters = 'abcdefghijklmnopqrstuvwxyz';
+    const tailorInputs = document.querySelectorAll('.qty-tailor-input');
+    const tailorSelects = document.querySelectorAll('.qty-tailor-select');
     const pieces = [];
+
     for (let i = 0; i < qty; i++) {
-      const suffix = i < 26 ? letters[i] : `${letters[Math.floor(i/26)-1]}${letters[i%26]}`;
+      const tVal = (tailorInputs[i]?.value || tailorSelects[i]?.value || '').trim();
       pieces.push({
-        code: `${billNo}${suffix}`,
-        pieceCode: generateTrackingCode('PC'),
-        tailor: '',
+        code: `${billNo}${getPieceSuffix(i)}`,
+        tailor: tVal,
         status: 'Pending',
         photo: ''
       });
     }
 
-    const uniqueToken = 'ord_' + Math.random().toString(36).substring(2, 10);
-    const trackingCode = generateTrackingCode('AB');
+    const trackingCode = generateTrackingCode('FS');
     const newOrder = {
       id: Date.now().toString(),
-      token: uniqueToken,
+      token: 'ord_' + Math.random().toString(36).substring(2, 10),
       trackingCode,
       billNo,
       custName,
@@ -484,124 +707,89 @@
       delivered: false,
       salesmanNote: '',
       customerNote: '',
+      commentRead: false,
       pieces
     };
 
     orders.unshift(newOrder);
-    saveData();
+    saveAll();
 
     document.getElementById('newBillNo').value = '';
     document.getElementById('newQty').value = '1';
     document.getElementById('newCustName').value = '';
     document.getElementById('newCustMobile').value = '';
-
-    refreshAll();
+    initDates();
+    renderQtyTailorInputs();
+    refreshStaffAndSummary();
     switchTab('orders');
-    alert(`Order #${billNo} saved! Code: ${trackingCode}`);
+    alert(`Order #${billNo} saved! Tracking Code: ${trackingCode}`);
   }
 
-  function regenerateOrderCode(orderId) {
-    const order = orders.find(o => o.id === orderId);
-    if (!order) return;
-    order.trackingCode = generateTrackingCode('AB');
-    saveData();
-    renderOrdersList();
-  }
-
-  function copyText(text, label = 'Copied') {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => alert(`${label}: ${text}`)).catch(() => prompt(label, text));
-    } else {
-      prompt(label, text);
-    }
-  }
-
-  // --- AUTO-SUGGESTION SEARCH ---
+  // --- CLEAN SEARCH-ONLY DASHBOARD ---
   function handleSearchSuggest() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const box = document.getElementById('searchSuggestions');
     if (!q) {
       box.classList.add('hidden');
-      renderOrdersList();
+      document.getElementById('ordersList').innerHTML = '';
       return;
     }
     const matches = orders.filter(o =>
       o.billNo.toLowerCase().includes(q) ||
       o.custName.toLowerCase().includes(q) ||
       o.custMobile.includes(q) ||
-      (o.trackingCode && o.trackingCode.toLowerCase().includes(q))
+      (o.trackingCode && o.trackingCode.toLowerCase().includes(q)) ||
+      o.pieces.some(p => p.code.toLowerCase().includes(q))
     );
+
     if (matches.length === 0) {
       box.innerHTML = '<div class="suggestion-item">No matching order found</div>';
     } else {
       box.innerHTML = matches.map(o => {
-        const readyCount = o.pieces.filter(p => p.status === 'Ready').length;
+        const ready = o.pieces.filter(p => p.status === 'Ready').length;
         return `<div class="suggestion-item" onclick="selectSuggestion('${o.billNo}')">
-          <b>#${o.billNo}</b> (${o.trackingCode || ''}) — ${o.custName} (${o.custMobile}) <br/>
-          <span style="color:var(--muted); font-size:12px;">Ready: ${readyCount}/${o.pieces.length} | Delivery: ${o.deliveryDate}</span>
+          <b>#${o.billNo}</b> (${o.trackingCode}) — ${o.custName} (${o.custMobile})<br/>
+          <span style="font-size:12px; color:var(--muted);">Ready: ${ready}/${o.pieces.length} | Delivery: ${o.deliveryDate}</span>
         </div>`;
       }).join('');
     }
     box.classList.remove('hidden');
-    renderOrdersList(q);
+    renderSearchedOrders(q);
   }
 
   function selectSuggestion(billNo) {
     document.getElementById('searchInput').value = billNo;
     document.getElementById('searchSuggestions').classList.add('hidden');
-    renderOrdersList(billNo.toLowerCase());
+    renderSearchedOrders(billNo.toLowerCase());
   }
 
-  // --- URGENT ALERTS CHECK ---
-  function checkAlerts() {
-    const alertBox = document.getElementById('alertContainer');
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(today.getDate() + 1);
-
-    const urgent = [];
-    orders.forEach(o => {
-      if (o.delivered) return;
-      const dDate = new Date(o.deliveryDate + 'T00:00:00');
-      const notReady = o.pieces.filter(p => p.status !== 'Ready');
-      if (notReady.length > 0 && dDate <= tomorrow) {
-        const pendingInfo = notReady.map(p => `${p.code} (Tailor: ${p.tailor || 'Unassigned'})`).join(', ');
-        urgent.push(`<b>Bill #${o.billNo}</b> (${o.custName}) — Due: ${o.deliveryDate}<br/>Pending: ${pendingInfo}`);
-      }
-    });
-
-    if (urgent.length > 0) {
-      alertBox.innerHTML = `<strong>⚠️ Urgent Delivery Alert (${urgent.length})</strong>` +
-        urgent.map(u => `<div class="alert-item">${u}</div>`).join('');
-      alertBox.classList.remove('hidden');
-    } else {
-      alertBox.classList.add('hidden');
-    }
-  }
-
-  // --- RENDER ORDERS LIST ---
-  function renderOrdersList(queryOverride = null) {
-    const q = queryOverride !== null ? queryOverride : document.getElementById('searchInput').value.trim().toLowerCase();
+  function renderSearchedOrders(queryOverride = null) {
+    const q = (queryOverride !== null ? queryOverride : document.getElementById('searchInput').value).trim().toLowerCase();
     const tailorFilter = document.getElementById('filterTailor').value;
     const statusFilter = document.getElementById('filterStatus').value;
     const listEl = document.getElementById('ordersList');
 
-    let filtered = orders.filter(o => {
+    if (!q && !tailorFilter) {
+      listEl.innerHTML = '';
+      return;
+    }
+
+    const filtered = orders.filter(o => {
       if (statusFilter === 'active' && o.delivered) return false;
       if (statusFilter === 'delivered' && !o.delivered) return false;
       if (q && !(
         o.billNo.toLowerCase().includes(q) ||
         o.custName.toLowerCase().includes(q) ||
         o.custMobile.includes(q) ||
-        (o.trackingCode && o.trackingCode.toLowerCase().includes(q))
+        (o.trackingCode && o.trackingCode.toLowerCase().includes(q)) ||
+        o.pieces.some(p => p.code.toLowerCase().includes(q))
       )) return false;
       if (tailorFilter && !o.pieces.some(p => p.tailor === tailorFilter)) return false;
       return true;
     });
 
     if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="card"><p style="color:var(--muted); text-align:center;">No orders found.</p></div>';
+      listEl.innerHTML = '<div class="card"><p style="color:var(--muted); text-align:center;">No matching order found.</p></div>';
       return;
     }
 
@@ -616,13 +804,13 @@
       const piecesHtml = o.pieces.map((p, idx) => `
         <div class="piece-card">
           <div class="piece-header">
-            <span class="piece-code">${p.code} <span style="font-size:11px; color:var(--muted); font-weight:500;">(${p.pieceCode || ''})</span></span>
+            <span class="piece-code">${p.code}</span>
             <span class="status-pill st-${p.status}">${p.status}</span>
           </div>
           <div class="grid-2">
             <div>
-              <label>Tailor Name</label>
-              <input list="tailorDatalist" value="${p.tailor}" placeholder="Select/Type Tailor"
+              <label>Tailor</label>
+              <input list="tailorDatalist" value="${p.tailor}" placeholder="Tailor name"
                 ${!isAdmin ? 'disabled' : ''} onchange="updatePiece('${o.id}', ${idx}, 'tailor', this.value)" />
             </div>
             <div>
@@ -657,8 +845,9 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
               <h2 style="margin-bottom:2px;">Bill #${o.billNo} — ${o.custName}</h2>
-              <p style="font-size:12px; color:var(--muted);">Mobile: ${o.custMobile} | Delivery: <b>${o.deliveryDate}</b></p>
-              <div class="code-tag">Order Code: ${o.trackingCode || 'N/A'}</div>
+              <p style="font-size:12px; color:var(--muted);">Mobile: ${o.custMobile} | Order: ${o.orderDate} | Delivery: <b>${o.deliveryDate}</b></p>
+              ${o.fabricChoice ? `<p style="font-size:12px; color:var(--accent); margin-top:4px;"><b>Selected Design/Fabric:</b> ${o.fabricChoice}</p>` : ''}
+              <div class="code-tag">Code: ${o.trackingCode}</div>
             </div>
             <span class="badge-role" style="background:${readyCount===total?'var(--success)':'var(--warning)'}">
               Ready: ${readyCount}/${total}
@@ -666,16 +855,16 @@
           </div>
 
           <div class="photo-actions">
-            <button class="btn btn-outline btn-sm" onclick="copyText('${o.trackingCode || ''}', 'Order Code')">📋 Copy Code</button>
-            <button class="btn btn-outline btn-sm" onclick="copyText('${uniqueLink}', 'Tracking Link')">🔗 Copy Link</button>
+            <button class="btn btn-outline btn-sm" onclick="copyText('${o.trackingCode}', 'Code')">📋 Copy Code</button>
+            <button class="btn btn-outline btn-sm" onclick="copyText('${uniqueLink}', 'Link')">🔗 Copy Link</button>
             ${isAdmin ? `<button class="btn btn-outline btn-sm" onclick="regenerateOrderCode('${o.id}')">🔄 New Code</button>` : ''}
           </div>
 
-          ${o.customerNote ? `<div class="customer-note-box"><b>💬 Customer Feedback/Note:</b> ${o.customerNote}</div>` : ''}
+          ${o.customerNote ? `<div class="customer-note-box"><b>💬 Customer Comment/Note:</b> ${o.customerNote}</div>` : ''}
 
           <div class="note-box">
-            <b>📝 Note for Salesman:</b>
-            <input type="text" style="margin-top:6px;" value="${o.salesmanNote || ''}" placeholder="Add instruction for salesman..."
+            <b>📝 Note for Salesman / Manager:</b>
+            <input type="text" style="margin-top:6px;" value="${o.salesmanNote || ''}" placeholder="Add note..."
               onchange="updateOrderField('${o.id}', 'salesmanNote', this.value)" />
           </div>
 
@@ -699,41 +888,150 @@
     }).join('');
   }
 
-  // --- UPDATE ORDER & PIECE ---
   function updatePiece(orderId, pieceIdx, field, val) {
     const order = orders.find(o => o.id === orderId);
     if (!order) return;
     order.pieces[pieceIdx][field] = val.trim();
-    saveData();
-    refreshAll();
+    saveAll();
+    refreshStaffAndSummary();
+    renderSearchedOrders();
   }
 
   function updateOrderField(orderId, field, val) {
     const order = orders.find(o => o.id === orderId);
     if (!order) return;
     order[field] = val;
-    saveData();
+    saveAll();
+  }
+
+  function regenerateOrderCode(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    order.trackingCode = generateTrackingCode('FS');
+    saveAll();
+    renderSearchedOrders();
   }
 
   function toggleDelivered(orderId) {
     const order = orders.find(o => o.id === orderId);
     if (!order) return;
     order.delivered = !order.delivered;
-    saveData();
-    refreshAll();
+    saveAll();
+    refreshStaffAndSummary();
+    renderSearchedOrders();
   }
 
   function deleteOrder(orderId) {
     if (!confirm('Delete this entire bill?')) return;
     orders = orders.filter(o => o.id !== orderId);
-    saveData();
-    refreshAll();
+    saveAll();
+    refreshStaffAndSummary();
+    renderSearchedOrders();
   }
 
-  // --- PHOTO UPLOAD, COMPRESS & TEXT EDITOR ---
-  function handlePhotoUpload(event, orderId, pieceIdx) {
-    const file = event.target.files[0];
-    if (!file) return;
+  // --- ALERTS & COMMENTS INBOX ---
+  function getUrgentAlerts() {
+    const todayISO = toISO(new Date());
+    const tomorrowISO = addDaysISO(todayISO, 1);
+    const items = [];
+    orders.forEach(o => {
+      if (o.delivered) return;
+      const pending = o.pieces.filter(p => p.status !== 'Ready');
+      if (pending.length > 0 && o.deliveryDate <= tomorrowISO) {
+        items.push({
+          orderId: o.id,
+          billNo: o.billNo,
+          custName: o.custName,
+          deliveryDate: o.deliveryDate,
+          pendingText: pending.map(p => `${p.code} (${p.tailor || 'Unassigned'})`).join(', ')
+        });
+      }
+    });
+    return items;
+  }
+
+  function getCommentItems() {
+    return orders.filter(o => (o.customerNote && o.customerNote.trim()) || (o.salesmanNote && o.salesmanNote.trim()));
+  }
+
+  function refreshStaffAndSummary() {
+    const tailors = staff.filter(s => s.role === 'Tailor');
+    document.getElementById('tailorDatalist').innerHTML = tailors.map(t => `<option value="${t.name}">`).join('');
+    document.getElementById('filterTailor').innerHTML = '<option value="">All Tailors</option>' +
+      tailors.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+
+    const alertsCount = getUrgentAlerts().length;
+    const commentsCount = getCommentItems().length;
+    document.getElementById('summaryStrip').innerHTML = `
+      <div class="summary-chip" onclick="switchTab('alerts')">⚠️ Urgent Alerts: ${alertsCount}</div>
+      <div class="summary-chip" onclick="switchTab('alerts')">💬 Comments / Notes: ${commentsCount}</div>
+    `;
+  }
+
+  function renderAlertsAndCommentsInbox() {
+    const alerts = getUrgentAlerts();
+    const alertsEl = document.getElementById('alertsInboxList');
+    if (alerts.length === 0) {
+      alertsEl.innerHTML = '<p style="font-size:13px; color:var(--muted);">No urgent delivery alerts.</p>';
+    } else {
+      alertsEl.innerHTML = alerts.map(a => `
+        <div class="alert-box" style="cursor:pointer;" onclick="openOrderDetailModal('${a.orderId}')">
+          <b>Bill #${a.billNo} — ${a.custName}</b> (Delivery: ${a.deliveryDate})<br/>
+          Pending: ${a.pendingText}
+        </div>
+      `).join('');
+    }
+
+    const comments = getCommentItems();
+    const commentsEl = document.getElementById('commentsInboxList');
+    if (comments.length === 0) {
+      commentsEl.innerHTML = '<p style="font-size:13px; color:var(--muted);">No customer or manager/salesman comments yet.</p>';
+      return;
+    }
+
+    commentsEl.innerHTML = comments.map(o => {
+      const preview = o.customerNote || o.salesmanNote;
+      return `
+        <div class="comment-item" onclick="openOrderDetailModal('${o.id}')">
+          <div style="display:flex; justify-content:space-between;">
+            <b>Bill #${o.billNo} — ${o.custName}</b>
+            <span style="font-size:11px; color:var(--accent); font-weight:700;">Tap to Open</span>
+          </div>
+          <p style="font-size:13px; color:var(--text); margin-top:4px;">${preview.slice(0, 75)}${preview.length > 75 ? '...' : ''}</p>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openOrderDetailModal(orderId) {
+    const o = orders.find(x => x.id === orderId);
+    if (!o) return;
+    document.getElementById('detailModalBody').innerHTML = `
+      <h2>Bill #${o.billNo} — ${o.custName}</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Mobile: ${o.custMobile} | Code: <b>${o.trackingCode}</b> | Delivery: <b>${o.deliveryDate}</b>
+      </p>
+      ${o.customerNote ? `<div class="customer-note-box"><b>Customer Comment / Feedback:</b><br/>${o.customerNote}</div>` : ''}
+      ${o.salesmanNote ? `<div class="note-box"><b>Salesman / Manager Note:</b><br/>${o.salesmanNote}</div>` : ''}
+      <div style="margin-top:10px;">
+        ${o.pieces.map(p => `
+          <div class="piece-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <span><b>${p.code}</b> — Tailor: ${p.tailor || 'Unassigned'}</span>
+            <span class="status-pill st-${p.status}">${p.status}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('detailModal').classList.remove('hidden');
+  }
+
+  function closeDetailModal() {
+    document.getElementById('detailModal').classList.add('hidden');
+  }
+
+  // --- PHOTO UPLOAD & TEXT EDITOR ---
+  function readCompressedImage(file, callback) {
+    if (!file) return callback('');
     const reader = new FileReader();
     reader.onload = e => {
       const img = new Image();
@@ -745,12 +1043,17 @@
         canvas.height = img.height * scale;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressed = canvas.toDataURL('image/jpeg', 0.7);
-        updatePiece(orderId, pieceIdx, 'photo', compressed);
+        callback(canvas.toDataURL('image/jpeg', 0.72));
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  function handlePhotoUpload(event, orderId, pieceIdx) {
+    const file = event.target.files[0];
+    if (!file) return;
+    readCompressedImage(file, compressed => updatePiece(orderId, pieceIdx, 'photo', compressed));
   }
 
   function deletePhoto(orderId, pieceIdx) {
@@ -790,8 +1093,7 @@
 
   function saveEditedPhoto() {
     if (!editingTarget) return;
-    const canvas = document.getElementById('editorCanvas');
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+    const dataUrl = document.getElementById('editorCanvas').toDataURL('image/jpeg', 0.75);
     updatePiece(editingTarget.orderId, editingTarget.pieceIdx, 'photo', dataUrl);
     closePhotoEditor();
   }
@@ -801,7 +1103,7 @@
     document.getElementById('photoEditorModal').classList.add('hidden');
   }
 
-  // --- STAFF (TAILORS & SALESMAN) + 1-CLICK WHATSAPP ---
+  // --- STAFF & WHATSAPP ---
   function addStaff() {
     const name = document.getElementById('staffName').value.trim();
     const role = document.getElementById('staffRole').value;
@@ -811,33 +1113,27 @@
       return;
     }
     staff.push({ id: Date.now().toString(), name, role, mobile });
-    saveData();
+    saveAll();
     document.getElementById('staffName').value = '';
     document.getElementById('staffMobile').value = '';
-    refreshAll();
+    renderStaff();
+    refreshStaffAndSummary();
+    renderQtyTailorInputs();
   }
 
   function deleteStaff(id) {
     staff = staff.filter(s => s.id !== id);
-    saveData();
-    refreshAll();
+    saveAll();
+    renderStaff();
+    refreshStaffAndSummary();
   }
 
   function renderStaff() {
     const listEl = document.getElementById('staffList');
-    const datalist = document.getElementById('tailorDatalist');
-    const filterTailor = document.getElementById('filterTailor');
-
-    const tailors = staff.filter(s => s.role === 'Tailor');
-    datalist.innerHTML = tailors.map(t => `<option value="${t.name}">`).join('');
-    filterTailor.innerHTML = '<option value="">All Tailors</option>' +
-      tailors.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
-
     if (staff.length === 0) {
       listEl.innerHTML = '<p style="font-size:13px; color:var(--muted);">No tailors/salesman saved yet.</p>';
       return;
     }
-
     listEl.innerHTML = staff.map(s => `
       <div class="staff-row">
         <label style="display:flex; align-items:center; gap:8px; margin:0; font-size:14px; color:var(--text);">
@@ -859,48 +1155,93 @@
     const msg = encodeURIComponent(document.getElementById('teamMessage').value.trim());
     const selected = Array.from(document.querySelectorAll('.staff-check:checked')).map(b => b.value);
     if (!msg || selected.length === 0) {
-      alert('Write a message and select at least one person.');
+      alert('Write a message and select at least one recipient.');
       return;
     }
-    selected.forEach((num, index) => {
-      setTimeout(() => {
-        window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
-      }, index * 600);
+    selected.forEach((num, idx) => {
+      setTimeout(() => window.open(`https://wa.me/${num}?text=${msg}`, '_blank'), idx * 600);
     });
   }
 
-  // --- CUSTOMER WHATSAPP MESSAGE (FIXED TEMPLATE + AUTO DATA) ---
   function sendCustomerWhatsApp(orderId, type) {
     const o = orders.find(x => x.id === orderId);
     if (!o) return;
     const baseUrl = window.location.origin + window.location.pathname;
     const uniqueLink = `${baseUrl}?order=${o.token}`;
-    let text = '';
-
-    if (type === 'tracking') {
-      text = `Salam ${o.custName}, aapka Abaya order (Bill #${o.billNo}) confirm ho gaya hai.\nCode: ${o.trackingCode || ''}\nTotal Abaya: ${o.pieces.length}\nDelivery Date: ${o.deliveryDate}\nLive status dekhne aur note bhejne ke liye link open karein:\n${uniqueLink}`;
-    } else {
-      text = `Salam ${o.custName}, aapka Abaya order (Bill #${o.billNo}, Code: ${o.trackingCode || ''}, Total: ${o.pieces.length} Abaya) bilkul READY hai! Aap shop se collect kar sakte hain.\nDetails: ${uniqueLink}`;
-    }
+    const text = type === 'tracking'
+      ? `Salam ${o.custName}, aapka Four Star Trading Abaya order (Bill #${o.billNo}) confirm ho gaya hai.\nCode: ${o.trackingCode}\nTotal Abaya: ${o.pieces.length}\nDelivery Date: ${o.deliveryDate}\nTrack karne aur note bhejne ke liye link open karein:\n${uniqueLink}`
+      : `Salam ${o.custName}, aapka Four Star Trading Abaya order (Bill #${o.billNo}, Code: ${o.trackingCode}, Total: ${o.pieces.length} Abaya) READY hai!\nDetails: ${uniqueLink}`;
     window.open(`https://wa.me/${o.custMobile}?text=${encodeURIComponent(text)}`, '_blank');
   }
 
-  // --- CUSTOMER UNIQUE LINK VIEW ---
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => alert(`${label}: ${text}`)).catch(() => prompt(label, text));
+    } else {
+      prompt(label, text);
+    }
+  }
+
+  // --- MANAGER ACCOUNTS ---
+  function createManagerAccount() {
+    const name = document.getElementById('mgrFullName').value.trim();
+    const username = document.getElementById('mgrUsername').value.trim();
+    const password = document.getElementById('mgrPassword').value.trim();
+    if (!name || !username || !password) {
+      alert('Fill Manager Name, Username, and Password.');
+      return;
+    }
+    const existingIdx = managers.findIndex(m => m.username.toLowerCase() === username.toLowerCase());
+    if (existingIdx >= 0) {
+      managers[existingIdx] = { ...managers[existingIdx], name, username, password };
+    } else {
+      managers.push({ id: 'mgr_' + Date.now(), name, username, password });
+    }
+    saveAll();
+    document.getElementById('mgrFullName').value = '';
+    document.getElementById('mgrUsername').value = '';
+    document.getElementById('mgrPassword').value = '';
+    renderManagerAccounts();
+    alert(`Manager account saved for ${name}.`);
+  }
+
+  function deleteManagerAccount(id) {
+    if (!confirm('Remove this manager account?')) return;
+    managers = managers.filter(m => m.id !== id);
+    saveAll();
+    renderManagerAccounts();
+  }
+
+  function renderManagerAccounts() {
+    const el = document.getElementById('managerAccountsList');
+    el.innerHTML = managers.map(m => `
+      <div class="staff-row">
+        <div>
+          <b>${m.name}</b> — Username: <code>${m.username}</code><br/>
+          <span style="font-size:12px; color:var(--muted);">Password: ${m.password}</span>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteManagerAccount('${m.id}')">Remove</button>
+      </div>
+    `).join('');
+  }
+
+  // --- CUSTOMER DIRECT ORDER TRACKING VIEW ---
   function openCustomerView(token) {
     document.getElementById('loginScreen').classList.add('hidden');
-    const card = document.getElementById('customerOrderCard');
+    document.getElementById('publicCatalogView').classList.add('hidden');
     document.getElementById('customerView').classList.remove('hidden');
 
     const o = orders.find(x => x.token === token);
+    const card = document.getElementById('customerOrderCard');
     if (!o) {
-      card.innerHTML = '<h2>Order Not Found</h2><p style="font-size:13px; color:var(--muted);">Invalid or expired tracking link.</p>';
+      card.innerHTML = '<h2>Order Not Found</h2><p style="font-size:13px; color:var(--muted);">Invalid tracking link.</p>';
       return;
     }
 
     const readyCount = o.pieces.filter(p => p.status === 'Ready').length;
     card.innerHTML = `
-      <h2>Order Tracking — Bill #${o.billNo}</h2>
-      <p style="font-size:14px; margin-bottom:6px;">Customer: <b>${o.custName}</b> | Code: <b>${o.trackingCode || ''}</b></p>
+      <h2>Four Star Trading Abaya — Bill #${o.billNo}</h2>
+      <p style="font-size:14px; margin-bottom:6px;">Customer: <b>${o.custName}</b> | Code: <b>${o.trackingCode}</b></p>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
         Total Abaya: <b>${o.pieces.length}</b> | Ready: <b>${readyCount}/${o.pieces.length}</b> | Delivery: <b>${o.deliveryDate}</b>
       </p>
@@ -912,8 +1253,9 @@
       `).join('')}
 
       <label style="margin-top:14px;">Leave a Note or Feedback for Shop</label>
-      <textarea id="custFeedbackInput" rows="3" placeholder="Write any note or feedback here...">${o.customerNote || ''}</textarea>
+      <textarea id="custFeedbackInput" rows="3" placeholder="Write your note or feedback...">${o.customerNote || ''}</textarea>
       <button class="btn btn-primary" onclick="saveCustomerFeedback('${o.token}')">Submit Note / Feedback</button>
+      <button class="btn btn-outline" onclick="openPublicCatalog()">Explore Collection & Trending</button>
     `;
   }
 
@@ -921,14 +1263,366 @@
     const o = orders.find(x => x.token === token);
     if (!o) return;
     o.customerNote = document.getElementById('custFeedbackInput').value.trim();
-    saveData();
-    alert('Thank you! Your note has been sent to the shop.');
+    saveAll();
+    alert('Thank you! Your note has been sent to Four Star Trading Abaya.');
   }
 
-  function refreshAll() {
-    renderStaff();
-    checkAlerts();
-    renderOrdersList();
+  // --- ADMIN CATALOG & FABRICS MANAGEMENT ---
+  function renderCatalogMgmt() {
+    document.getElementById('colCategory').innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+    document.getElementById('categoryListChips').innerHTML = categories.map(c => `<span class="pill-tag">${c}</span>`).join('');
+    document.getElementById('adminFabricsList').innerHTML = fabrics.map(f => `
+      <div class="staff-row">
+        <div><b>${f.name}</b> — <span style="font-size:12px; color:var(--muted);">${f.note || ''}</span></div>
+        <button class="btn btn-danger btn-sm" onclick="deleteFabric('${f.id}')">X</button>
+      </div>
+    `).join('');
+  }
+
+  function addCategory() {
+    const name = document.getElementById('newCategoryName').value.trim();
+    if (!name) return;
+    if (!categories.includes(name)) categories.push(name);
+    saveAll();
+    document.getElementById('newCategoryName').value = '';
+    renderCatalogMgmt();
+  }
+
+  function addCollectionPost() {
+    const category = document.getElementById('colCategory').value;
+    const title = document.getElementById('colTitle').value.trim();
+    const desc = document.getElementById('colDesc').value.trim();
+    const file = document.getElementById('colPhotoInput').files[0];
+    if (!title) {
+      alert('Enter Abaya design title.');
+      return;
+    }
+    readCompressedImage(file, photo => {
+      collectionPosts.unshift({
+        id: 'col_' + Date.now(),
+        category,
+        title,
+        desc,
+        photo,
+        likes: 0,
+        shares: 0,
+        comments: []
+      });
+      saveAll();
+      document.getElementById('colTitle').value = '';
+      document.getElementById('colDesc').value = '';
+      document.getElementById('colPhotoInput').value = '';
+      alert('Collection design published!');
+      renderCatalogMgmt();
+    });
+  }
+
+  function addFabric() {
+    const name = document.getElementById('fabName').value.trim();
+    const note = document.getElementById('fabNote').value.trim();
+    const file = document.getElementById('fabPhotoInput').files[0];
+    if (!name) {
+      alert('Enter fabric name.');
+      return;
+    }
+    readCompressedImage(file, photo => {
+      fabrics.unshift({ id: 'fab_' + Date.now(), name, note, photo });
+      saveAll();
+      document.getElementById('fabName').value = '';
+      document.getElementById('fabNote').value = '';
+      document.getElementById('fabPhotoInput').value = '';
+      renderCatalogMgmt();
+    });
+  }
+
+  function deleteFabric(id) {
+    fabrics = fabrics.filter(f => f.id !== id);
+    saveAll();
+    renderCatalogMgmt();
+  }
+
+  // --- PUBLIC FEED: COLLECTION, TRENDING, FABRICS, CUSTOMER POSTS ---
+  function openPublicCatalog() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('customerView').classList.add('hidden');
+    document.getElementById('publicCatalogView').classList.remove('hidden');
+    document.getElementById('headerRight').classList.remove('hidden');
+    document.getElementById('roleBadge').textContent = 'Shop Catalog';
+    switchPublicTab('collection');
+    renderPublicFeed();
+  }
+
+  function backFromPublicCatalog() {
+    document.getElementById('publicCatalogView').classList.add('hidden');
+    if (currentRole) {
+      document.getElementById('mainApp').classList.remove('hidden');
+    } else {
+      document.getElementById('headerRight').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+  }
+
+  function switchPublicTab(sec) {
+    ['collection', 'trending', 'fabrics', 'post'].forEach(s => {
+      document.getElementById('pubSection' + s.charAt(0).toUpperCase() + s.slice(1)).classList.add('hidden');
+      document.getElementById('pubTab' + s.charAt(0).toUpperCase() + s.slice(1)).classList.remove('active');
+    });
+    document.getElementById('pubSection' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.remove('hidden');
+    document.getElementById('pubTab' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.add('active');
+    renderPublicFeed();
+  }
+
+  function setCategoryFilter(cat) {
+    activeCategoryFilter = cat;
+    renderPublicFeed();
+  }
+
+  function renderPublicFeed() {
+    const filterBar = document.getElementById('categoryFilterBar');
+    filterBar.innerHTML = ['All', ...categories].map(c => `
+      <button class="btn ${activeCategoryFilter === c ? 'btn-primary' : 'btn-outline'} btn-sm" style="margin-top:6px;" onclick="setCategoryFilter('${c}')">${c}</button>
+    `).join(' ');
+
+    const filteredCol = collectionPosts.filter(p => activeCategoryFilter === 'All' || p.category === activeCategoryFilter);
+    document.getElementById('pubSectionCollection').innerHTML = filteredCol.length === 0
+      ? '<div class="card"><p style="color:var(--muted); text-align:center;">No collection items in this category yet.</p></div>'
+      : filteredCol.map(p => renderEngagementCard(p, 'collection')).join('');
+
+    const allRanked = [
+      ...collectionPosts.map(p => ({ ...p, kind: 'collection' })),
+      ...customerPosts.filter(p => p.privacy === 'public').map(p => ({ ...p, kind: 'customer' }))
+    ].sort((a, b) => (b.likes + b.comments.length * 2 + b.shares * 2) - (a.likes + a.comments.length * 2 + a.shares * 2));
+
+    document.getElementById('pubSectionTrending').innerHTML = allRanked.length === 0
+      ? '<div class="card"><p style="color:var(--muted); text-align:center;">No trending posts yet.</p></div>'
+      : allRanked.map((item, i) => `
+          <div class="card">
+            <span class="trend-badge">#${i + 1} Trending</span>
+            ${renderCardInner(item, item.kind)}
+          </div>
+        `).join('');
+
+    renderPublicFabricsAndOrderForm();
+    renderCustomerPostsList();
+  }
+
+  function renderEngagementCard(p, kind) {
+    return `<div class="card">${renderCardInner(p, kind)}</div>`;
+  }
+
+  function renderCardInner(p, kind) {
+    const titleOrAuthor = p.title || `Shared by ${p.author}`;
+    return `
+      <div style="margin-top:6px;">
+        <span class="pill-tag">${p.category || (p.privacy === 'public' ? 'Public Feel' : 'Private')}</span>
+        <h2 style="margin-top:6px;">${titleOrAuthor}</h2>
+        ${(p.desc || p.text) ? `<p style="font-size:13px; color:var(--text); margin-bottom:6px;">${p.desc || p.text}</p>` : ''}
+        ${p.photo ? `<img src="${p.photo}" class="photo-preview" />` : ''}
+        <div class="stats-bar">
+          <span>❤️ ${p.likes} Likes</span>
+          <span>💬 ${p.comments.length} Comments</span>
+          <span>🔗 ${p.shares || 0} Shares</span>
+        </div>
+        <div class="photo-actions">
+          <button class="btn btn-outline btn-sm" onclick="likeItem('${kind}', '${p.id}')">❤️ Like</button>
+          <button class="btn btn-outline btn-sm" onclick="openCommentModal('${kind}', '${p.id}')">💬 Comment</button>
+          <button class="btn btn-outline btn-sm" onclick="shareFeedItem('${kind}', '${p.id}')">🔗 Share</button>
+          <button class="btn btn-primary btn-sm" onclick="quickOrderFromDesign('${titleOrAuthor.replace(/'/g, '')}')">🛍️ Order This</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function findFeedItem(kind, id) {
+    return kind === 'collection'
+      ? collectionPosts.find(x => x.id === id)
+      : customerPosts.find(x => x.id === id);
+  }
+
+  function likeItem(kind, id) {
+    const item = findFeedItem(kind, id);
+    if (!item) return;
+    item.likes += 1;
+    saveAll();
+    renderPublicFeed();
+  }
+
+  function openCommentModal(kind, id) {
+    const item = findFeedItem(kind, id);
+    if (!item) return;
+    document.getElementById('detailModalBody').innerHTML = `
+      <h2>Comments (${item.comments.length})</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">${item.title || item.author}</p>
+      <div style="margin-bottom:10px;">
+        ${item.comments.length === 0
+          ? '<p style="font-size:13px; color:var(--muted);">No comments yet.</p>'
+          : item.comments.map(c => `<div class="comment-item"><b>${c.name || 'Customer'}:</b> ${c.text}</div>`).join('')}
+      </div>
+      <label>Your Name</label>
+      <input type="text" id="cmtAuthor" placeholder="Optional name" />
+      <label>Add Comment</label>
+      <textarea id="cmtText" rows="2" placeholder="Write your comment..."></textarea>
+      <button class="btn btn-primary" onclick="submitFeedComment('${kind}', '${id}')">Post Comment</button>
+    `;
+    document.getElementById('detailModal').classList.remove('hidden');
+  }
+
+  function submitFeedComment(kind, id) {
+    const item = findFeedItem(kind, id);
+    if (!item) return;
+    const text = document.getElementById('cmtText').value.trim();
+    const name = document.getElementById('cmtAuthor').value.trim() || 'Customer';
+    if (!text) return;
+    item.comments.push({ name, text });
+    saveAll();
+    closeDetailModal();
+    renderPublicFeed();
+  }
+
+  function shareFeedItem(kind, id) {
+    const item = findFeedItem(kind, id);
+    if (!item) return;
+    item.shares = (item.shares || 0) + 1;
+    saveAll();
+    const shareUrl = `${window.location.origin}${window.location.pathname}?feed=1`;
+    const shareText = `Check out Four Star Trading Abaya: ${item.title || item.author} — ${item.likes} Likes, ${item.comments.length} Comments, ${item.shares} Shares. View collection: ${shareUrl}`;
+    copyText(shareUrl, 'Share Link Copied');
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+    renderPublicFeed();
+  }
+
+  function submitCustomerPost() {
+    const author = document.getElementById('custPostAuthor').value.trim();
+    const text = document.getElementById('custPostText').value.trim();
+    const privacy = document.getElementById('custPostPrivacy').value;
+    const file = document.getElementById('custPostPhoto').files[0];
+    if (!author || !text) {
+      alert('Please enter your name and feeling/note.');
+      return;
+    }
+    readCompressedImage(file, photo => {
+      customerPosts.unshift({
+        id: 'cp_' + Date.now(),
+        author,
+        text,
+        privacy,
+        photo,
+        likes: 0,
+        shares: 0,
+        comments: []
+      });
+      saveAll();
+      document.getElementById('custPostAuthor').value = '';
+      document.getElementById('custPostText').value = '';
+      document.getElementById('custPostPhoto').value = '';
+      alert('Your post has been published!');
+      renderPublicFeed();
+    });
+  }
+
+  function renderCustomerPostsList() {
+    const visiblePosts = customerPosts.filter(p => p.privacy === 'public');
+    document.getElementById('customerPostsFeed').innerHTML = visiblePosts.length === 0
+      ? '<div class="card"><p style="color:var(--muted); text-align:center;">No public customer posts yet.</p></div>'
+      : visiblePosts.map(p => renderEngagementCard(p, 'customer')).join('');
+  }
+
+  // --- FABRIC SELECTION & DIRECT CUSTOMER ORDER ---
+  function renderPublicFabricsAndOrderForm() {
+    const fabHtml = fabrics.length === 0
+      ? '<div class="card"><p style="color:var(--muted);">Fabrics list will appear here once added by shop.</p></div>'
+      : `<div class="card"><h2>Available Fabrics</h2>${fabrics.map(f => `
+          <div class="piece-card">
+            <b>${f.name}</b>
+            ${f.note ? `<p style="font-size:12px; color:var(--muted); margin-top:2px;">${f.note}</p>` : ''}
+            ${f.photo ? `<img src="${f.photo}" class="photo-preview" />` : ''}
+          </div>
+        `).join('')}</div>`;
+
+    const orderFormHtml = `
+      <div class="card" id="directOrderCard">
+        <h2>Place Direct Order (Select Fabric)</h2>
+        <label>Your Name *</label>
+        <input type="text" id="dirCustName" placeholder="Full name" />
+        <label>WhatsApp / Mobile Number *</label>
+        <input type="tel" id="dirCustMobile" placeholder="e.g. 97455123456" />
+        <label>Select Fabric *</label>
+        <select id="dirFabricSelect">
+          ${fabrics.length > 0
+            ? fabrics.map(f => `<option value="${f.name}">${f.name}</option>`).join('')
+            : '<option value="Standard Abaya Fabric">Standard Abaya Fabric</option>'}
+        </select>
+        <div class="grid-2">
+          <div>
+            <label>Quantity *</label>
+            <input type="number" id="dirQty" min="1" max="20" value="1" />
+          </div>
+          <div>
+            <label>Preferred Delivery Date</label>
+            <input type="date" id="dirDeliveryDate" min="${addDaysISO(toISO(new Date()), 1)}" value="${addDaysISO(toISO(new Date()), 7)}" />
+          </div>
+        </div>
+        <label>Design / Note</label>
+        <textarea id="dirNote" rows="2" placeholder="Design name, length, or note..."></textarea>
+        <button class="btn btn-primary" onclick="submitDirectCustomerOrder()">Submit Order to Shop</button>
+      </div>
+    `;
+
+    document.getElementById('pubSectionFabrics').innerHTML = fabHtml + orderFormHtml;
+  }
+
+  function quickOrderFromDesign(designLabel) {
+    switchPublicTab('fabrics');
+    setTimeout(() => {
+      const noteEl = document.getElementById('dirNote');
+      if (noteEl) {
+        noteEl.value = `Interested in: ${designLabel}`;
+        document.getElementById('directOrderCard').scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 80);
+  }
+
+  function submitDirectCustomerOrder() {
+    const custName = document.getElementById('dirCustName').value.trim();
+    const custMobile = document.getElementById('dirCustMobile').value.trim().replace(/\D/g, '');
+    const fabricName = document.getElementById('dirFabricSelect').value;
+    const qty = Math.max(1, parseInt(document.getElementById('dirQty').value, 10) || 1);
+    const deliveryDate = document.getElementById('dirDeliveryDate').value || addDaysISO(toISO(new Date()), 7);
+    const note = document.getElementById('dirNote').value.trim();
+
+    if (!custName || !custMobile) {
+      alert('Please enter your Name and Mobile number.');
+      return;
+    }
+
+    const billNo = 'WEB-' + Math.floor(100 + Math.random() * 900);
+    const pieces = [];
+    for (let i = 0; i < qty; i++) {
+      pieces.push({ code: `${billNo}${getPieceSuffix(i)}`, tailor: '', status: 'Pending', photo: '' });
+    }
+
+    orders.unshift({
+      id: Date.now().toString(),
+      token: 'ord_' + Math.random().toString(36).substring(2, 10),
+      trackingCode: generateTrackingCode('FS'),
+      billNo,
+      custName,
+      custMobile,
+      orderDate: toISO(new Date()),
+      deliveryDate,
+      delivered: false,
+      fabricChoice: fabricName,
+      salesmanNote: note,
+      customerNote: note,
+      pieces
+    });
+
+    saveAll();
+    alert(`Order request received (${billNo})! Four Star Trading Abaya will confirm soon.`);
+    document.getElementById('dirCustName').value = '';
+    document.getElementById('dirCustMobile').value = '';
+    document.getElementById('dirNote').value = '';
   }
 </script>
 </body>
