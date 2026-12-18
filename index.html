@@ -100,12 +100,18 @@
     .stats-bar { display: flex; gap: 12px; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
     .trend-badge { background: #fce7f3; color: #9d174d; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .pill-tag { display: inline-block; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+    .sync-status { font-size: 11px; color: #a7f3d0; margin-left: 8px; }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script>
 </head>
 <body>
 
 <header>
-  <h1>Four Star Trading Abaya</h1>
+  <div>
+    <h1>Four Star Trading Abaya</h1>
+    <span id="syncStatus" class="sync-status">Connecting...</span>
+  </div>
   <div id="headerRight" class="hidden">
     <span id="roleBadge" class="badge-role"></span>
     <button class="btn-logout" onclick="openPublicCatalog()">Shop Feed</button>
@@ -437,7 +443,24 @@
   let editingTarget = null;
   let canvasImg = new Image();
 
-  function saveAll() {
+  // --- FIREBASE REALTIME DATABASE INIT ---
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZekL1mtPwHwQ4V741GGhhZHCKkwTjnkw",
+    authDomain: "four-star-abaya.firebaseapp.com",
+    databaseURL: "https://four-star-abaya-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "four-star-abaya",
+    storageBucket: "four-star-abaya.firebasestorage.app",
+    messagingSenderId: "375960640581",
+    appId: "1:375960640581:web:00d3e75580a230dbe3572c",
+    measurementId: "G-768Z8BED9L"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const dbRef = db.ref('fsta_data');
+  let isApplyingRemote = false;
+
+  function saveLocalOnly() {
     localStorage.setItem('fsta_orders', JSON.stringify(orders));
     localStorage.setItem('fsta_staff', JSON.stringify(staff));
     localStorage.setItem('fsta_managers', JSON.stringify(managers));
@@ -446,6 +469,65 @@
     localStorage.setItem('fsta_fabrics', JSON.stringify(fabrics));
     localStorage.setItem('fsta_cust_posts', JSON.stringify(customerPosts));
   }
+
+  function saveAll() {
+    saveLocalOnly();
+    if (isApplyingRemote) return;
+    const statusEl = document.getElementById('syncStatus');
+    if (statusEl) statusEl.textContent = 'Syncing...';
+    dbRef.set({
+      orders,
+      staff,
+      managers,
+      categories,
+      collectionPosts,
+      fabrics,
+      customerPosts
+    }).then(() => {
+      if (statusEl) statusEl.textContent = 'Live Sync ON';
+    }).catch((err) => {
+      console.error('Firebase sync error:', err);
+      if (statusEl) statusEl.textContent = 'Sync Error';
+    });
+  }
+
+  db.ref('.info/connected').on('value', (snap) => {
+    const statusEl = document.getElementById('syncStatus');
+    if (!statusEl) return;
+    statusEl.textContent = snap.val() ? 'Live Sync ON' : 'Offline Cache';
+  });
+
+  dbRef.on('value', (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+    isApplyingRemote = true;
+    orders = Array.isArray(data.orders) ? data.orders : [];
+    staff = Array.isArray(data.staff) ? data.staff : [];
+    managers = Array.isArray(data.managers) && data.managers.length > 0 ? data.managers : managers;
+    categories = Array.isArray(data.categories) && data.categories.length > 0 ? data.categories : categories;
+    collectionPosts = Array.isArray(data.collectionPosts) ? data.collectionPosts : [];
+    fabrics = Array.isArray(data.fabrics) ? data.fabrics : [];
+    customerPosts = Array.isArray(data.customerPosts) ? data.customerPosts : [];
+    saveLocalOnly();
+    isApplyingRemote = false;
+
+    if (currentRole) {
+      refreshStaffAndSummary();
+      renderStaff();
+      renderSearchedOrders();
+      if (!document.getElementById('viewAlerts').classList.contains('hidden')) renderAlertsAndCommentsInbox();
+      if (!document.getElementById('viewCatalogMgmt').classList.contains('hidden')) renderCatalogMgmt();
+      if (!document.getElementById('viewManagers').classList.contains('hidden')) renderManagerAccounts();
+    }
+    if (!document.getElementById('publicCatalogView').classList.contains('hidden')) {
+      renderPublicFeed();
+    }
+    const params = new URLSearchParams(window.location.search);
+    const orderToken = params.get('order');
+    if (orderToken && !document.getElementById('customerView').classList.contains('hidden')) {
+      openCustomerView(orderToken);
+    }
+  });
 
   // --- DATE HELPERS ---
   function toISO(d) {
@@ -472,7 +554,7 @@
     const el = document.getElementById('newOrderDate');
     if (!el.value) return;
     if (el.value > todayISO) {
-      alert('Order Date aaj (' + todayISO + ') ya usse pehle ki honi chahiye. Future date allowed nahi hai.');
+      alert('Order Date aaj (' + todayISO + ') ya usse pehle ki honi chahiye.');
       el.value = todayISO;
     }
     const delEl = document.getElementById('newDeliveryDate');
@@ -510,7 +592,6 @@
   window.onload = () => {
     initDates();
     renderQtyTailorInputs();
-    saveAll();
     const params = new URLSearchParams(window.location.search);
     const orderToken = params.get('order');
     const feedParam = params.get('feed');
@@ -565,6 +646,7 @@
 
     switchTab('orders');
     refreshStaffAndSummary();
+    renderStaff();
   }
 
   function logout() {
@@ -610,6 +692,8 @@
       renderCatalogMgmt();
     } else if (tab === 'managers') {
       renderManagerAccounts();
+    } else if (tab === 'staff') {
+      renderStaff();
     }
   }
 
@@ -707,7 +791,6 @@
       delivered: false,
       salesmanNote: '',
       customerNote: '',
-      commentRead: false,
       pieces
     };
 
@@ -722,7 +805,7 @@
     renderQtyTailorInputs();
     refreshStaffAndSummary();
     switchTab('orders');
-    alert(`Order #${billNo} saved! Tracking Code: ${trackingCode}`);
+    alert(`Order #${billNo} saved & synced! Tracking Code: ${trackingCode}`);
   }
 
   // --- CLEAN SEARCH-ONLY DASHBOARD ---
@@ -1037,13 +1120,13 @@
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        const maxW = 700;
+        const maxW = 520;
         const scale = Math.min(1, maxW / img.width);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        callback(canvas.toDataURL('image/jpeg', 0.72));
+        callback(canvas.toDataURL('image/jpeg', 0.6));
       };
       img.src = e.target.result;
     };
@@ -1093,7 +1176,7 @@
 
   function saveEditedPhoto() {
     if (!editingTarget) return;
-    const dataUrl = document.getElementById('editorCanvas').toDataURL('image/jpeg', 0.75);
+    const dataUrl = document.getElementById('editorCanvas').toDataURL('image/jpeg', 0.65);
     updatePiece(editingTarget.orderId, editingTarget.pieceIdx, 'photo', dataUrl);
     closePhotoEditor();
   }
@@ -1130,6 +1213,7 @@
 
   function renderStaff() {
     const listEl = document.getElementById('staffList');
+    if (!listEl) return;
     if (staff.length === 0) {
       listEl.innerHTML = '<p style="font-size:13px; color:var(--muted);">No tailors/salesman saved yet.</p>';
       return;
@@ -1234,7 +1318,7 @@
     const o = orders.find(x => x.token === token);
     const card = document.getElementById('customerOrderCard');
     if (!o) {
-      card.innerHTML = '<h2>Order Not Found</h2><p style="font-size:13px; color:var(--muted);">Invalid tracking link.</p>';
+      card.innerHTML = '<h2>Order Not Found</h2><p style="font-size:13px; color:var(--muted);">Checking live database or invalid link...</p>';
       return;
     }
 
@@ -1312,7 +1396,7 @@
       document.getElementById('colTitle').value = '';
       document.getElementById('colDesc').value = '';
       document.getElementById('colPhotoInput').value = '';
-      alert('Collection design published!');
+      alert('Collection design published & synced!');
       renderCatalogMgmt();
     });
   }
@@ -1392,7 +1476,7 @@
     const allRanked = [
       ...collectionPosts.map(p => ({ ...p, kind: 'collection' })),
       ...customerPosts.filter(p => p.privacy === 'public').map(p => ({ ...p, kind: 'customer' }))
-    ].sort((a, b) => (b.likes + b.comments.length * 2 + b.shares * 2) - (a.likes + a.comments.length * 2 + a.shares * 2));
+    ].sort((a, b) => (b.likes + (b.comments?.length || 0) * 2 + (b.shares || 0) * 2) - (a.likes + (a.comments?.length || 0) * 2 + (a.shares || 0) * 2));
 
     document.getElementById('pubSectionTrending').innerHTML = allRanked.length === 0
       ? '<div class="card"><p style="color:var(--muted); text-align:center;">No trending posts yet.</p></div>'
@@ -1413,6 +1497,7 @@
 
   function renderCardInner(p, kind) {
     const titleOrAuthor = p.title || `Shared by ${p.author}`;
+    const commentsLen = p.comments ? p.comments.length : 0;
     return `
       <div style="margin-top:6px;">
         <span class="pill-tag">${p.category || (p.privacy === 'public' ? 'Public Feel' : 'Private')}</span>
@@ -1420,8 +1505,8 @@
         ${(p.desc || p.text) ? `<p style="font-size:13px; color:var(--text); margin-bottom:6px;">${p.desc || p.text}</p>` : ''}
         ${p.photo ? `<img src="${p.photo}" class="photo-preview" />` : ''}
         <div class="stats-bar">
-          <span>❤️ ${p.likes} Likes</span>
-          <span>💬 ${p.comments.length} Comments</span>
+          <span>❤️ ${p.likes || 0} Likes</span>
+          <span>💬 ${commentsLen} Comments</span>
           <span>🔗 ${p.shares || 0} Shares</span>
         </div>
         <div class="photo-actions">
@@ -1443,7 +1528,7 @@
   function likeItem(kind, id) {
     const item = findFeedItem(kind, id);
     if (!item) return;
-    item.likes += 1;
+    item.likes = (item.likes || 0) + 1;
     saveAll();
     renderPublicFeed();
   }
@@ -1451,13 +1536,14 @@
   function openCommentModal(kind, id) {
     const item = findFeedItem(kind, id);
     if (!item) return;
+    const comments = item.comments || [];
     document.getElementById('detailModalBody').innerHTML = `
-      <h2>Comments (${item.comments.length})</h2>
+      <h2>Comments (${comments.length})</h2>
       <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">${item.title || item.author}</p>
       <div style="margin-bottom:10px;">
-        ${item.comments.length === 0
+        ${comments.length === 0
           ? '<p style="font-size:13px; color:var(--muted);">No comments yet.</p>'
-          : item.comments.map(c => `<div class="comment-item"><b>${c.name || 'Customer'}:</b> ${c.text}</div>`).join('')}
+          : comments.map(c => `<div class="comment-item"><b>${c.name || 'Customer'}:</b> ${c.text}</div>`).join('')}
       </div>
       <label>Your Name</label>
       <input type="text" id="cmtAuthor" placeholder="Optional name" />
@@ -1474,6 +1560,7 @@
     const text = document.getElementById('cmtText').value.trim();
     const name = document.getElementById('cmtAuthor').value.trim() || 'Customer';
     if (!text) return;
+    if (!item.comments) item.comments = [];
     item.comments.push({ name, text });
     saveAll();
     closeDetailModal();
@@ -1486,7 +1573,7 @@
     item.shares = (item.shares || 0) + 1;
     saveAll();
     const shareUrl = `${window.location.origin}${window.location.pathname}?feed=1`;
-    const shareText = `Check out Four Star Trading Abaya: ${item.title || item.author} — ${item.likes} Likes, ${item.comments.length} Comments, ${item.shares} Shares. View collection: ${shareUrl}`;
+    const shareText = `Check out Four Star Trading Abaya: ${item.title || item.author} — ${item.likes || 0} Likes, ${(item.comments || []).length} Comments, ${item.shares} Shares. View collection: ${shareUrl}`;
     copyText(shareUrl, 'Share Link Copied');
     window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
     renderPublicFeed();
@@ -1516,7 +1603,7 @@
       document.getElementById('custPostAuthor').value = '';
       document.getElementById('custPostText').value = '';
       document.getElementById('custPostPhoto').value = '';
-      alert('Your post has been published!');
+      alert('Your post has been published & synced!');
       renderPublicFeed();
     });
   }
